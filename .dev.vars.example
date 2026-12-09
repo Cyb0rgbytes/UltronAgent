@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+ANTHROPIC_API_KEY=
+# Turnstile test secret that always passes (use your real one in production)
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+# Any long random string: openssl rand -hex 32
+SESSION_SECRET=
+# Optional: only if your AI Gateway is set to "Authenticated"
+AI_GATEWAY_TOKEN=

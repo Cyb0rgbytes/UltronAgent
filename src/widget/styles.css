@@ -1,0 +1,40 @@
+:root {
+  --accent: #2563eb;
+  --bg: #ffffff;
+  --muted: #6b7280;
+  --bot: #f3f4f6;
+  --text: #111827;
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+  color: var(--text);
+}
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; background: var(--bg); }
+.chat { display: flex; flex-direction: column; height: 100%; }
+.chat-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; background: var(--accent); color: #fff;
+}
+.chat-title { font-weight: 600; font-size: 16px; }
+.chat-subtitle { font-size: 12px; opacity: 0.85; }
+.icon-button { background: none; border: 0; color: inherit; font-size: 18px; cursor: pointer; padding: 4px 8px; }
+.messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.bubble {
+  max-width: 85%; padding: 10px 12px; border-radius: 14px; line-height: 1.45;
+  white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px;
+}
+.bubble.bot { background: var(--bot); align-self: flex-start; border-end-start-radius: 4px; }
+.bubble.user { background: var(--accent); color: #fff; align-self: flex-end; border-end-end-radius: 4px; }
+.bubble.typing { color: var(--muted); font-style: italic; }
+.notice { padding: 24px 16px; text-align: center; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.notice.small { padding: 4px; font-size: 12px; }
+.composer { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #e5e7eb; }
+.composer textarea {
+  flex: 1; resize: none; border: 1px solid #d1d5db; border-radius: 10px;
+  padding: 10px 12px; font: inherit; font-size: 14px; max-height: 120px;
+}
+.composer textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.composer button {
+  border: 0; border-radius: 10px; padding: 0 16px; background: var(--accent);
+  color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+}
+.composer button:disabled { opacity: 0.5; cursor: default; }
